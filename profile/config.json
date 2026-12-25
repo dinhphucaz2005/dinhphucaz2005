@@ -22,15 +22,10 @@
     { "name": "NixOS", "icon": "nixos" },
     { "name": "Hyprland", "icon": "hyprland" },
     { "name": "Go", "icon": "go" },
-    { "name": "Python", "icon": "python" },
     { "name": "FFmpeg", "icon": "ffmpeg" },
-    { "name": "GStreamer", "icon": "gstreamer" },
     { "name": "WebRTC", "icon": "webrtc" },
-    { "name": "MQTT", "icon": "mqtt" },
-    { "name": "Swift", "icon": "swift" },
     { "name": "Lua", "icon": "lua" },
-    { "name": "Docker", "icon": "docker" },
-    { "name": "Workers", "icon": "cloudflareworkers" }
+    { "name": "Docker", "icon": "docker" }
   ],
   "projects": [
     {
@@ -68,12 +63,12 @@
   ],
   "colors": {
     "light": {
-      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "sub": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "card": "#F1F8FC", "border": "#CFE3EE", "text": "#08202E", "sub": "#55758A",
+      "squares": ["#DDEDF5", "#B5DCF0", "#5FB3DE", "#0A7BC2", "#064B7D"]
     },
     "dark": {
-      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "sub": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "card": "#07131C", "border": "#142B3A", "text": "#EAF6FD", "sub": "#86A7BA",
+      "squares": ["#0E2230", "#0A3A5C", "#0D5C8F", "#1286CE", "#4FC3F7"]
     }
   }
 }

@@ -196,7 +196,8 @@ export async function stack({ config, colors }) {
   const rows = Math.ceil(tools.length / 8);
   const c = canvas(FULL, 32 + rows * 152, colors, 11);
   tools.forEach((tool, i) => {
-    const x = 27 + (i % 8) * 155;
+    const inRow = Math.min(8, tools.length - Math.floor(i / 8) * 8);
+    const x = 27 + (8 - inRow) * 77.5 + (i % 8) * 155; // centre a short last row
     const y = 24 + Math.floor(i / 8) * 152;
     c.push(
       c.tl.wrap(
