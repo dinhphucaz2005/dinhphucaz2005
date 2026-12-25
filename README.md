@@ -8,16 +8,16 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: C++, Qt / QML, OpenGL, CMake, NixOS, Hyprland, Go, Python, FFmpeg, GStreamer, WebRTC, MQTT, Swift, Lua, Docker, Workers"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: C++, Qt / QML, OpenGL, CMake, NixOS, Hyprland, Go, FFmpeg, WebRTC, Lua, Docker"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 25 Commits, 1 PRs, 0 Issues, 0 Stars, 5 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 26 Commits, 1 PRs, 0 Issues, 0 Stars, 5 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: Swift 86%, C++ 13%, Shell 1%, Makefile 0%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="27 contributions, current streak 1 days, longest streak 1 days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="28 contributions, current streak 1 days, longest streak 1 days"></picture>
 </p>
 
 <p align="center">
