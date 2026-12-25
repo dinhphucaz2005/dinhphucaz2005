@@ -1,0 +1,79 @@
+{
+  "username": "dinhphucaz2005",
+  "name": "PHUC",
+  "role": "Video, audio and streaming developer on NixOS",
+  "location": "Vietnam",
+  "photo": {
+    "file": "profile/photo.png",
+    "style": "lineart",
+    "crop": { "x": 0.5, "y": 0.5, "size": 0.97 }
+  },
+  "about": [
+    { "message": "feat(studio): build PulseCraft, a music video studio", "date": "2026-12-25" },
+    { "message": "learn(stream): MediaMTX on-prem, RTSP in and WebRTC out", "date": "2026-12-23" },
+    { "message": "release: PulseCraft 1.0.0", "date": "2026-12-21" },
+    { "message": "init: join GitHub", "date": "2024-07-12" }
+  ],
+  "stack": [
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "Qt / QML", "icon": "qt" },
+    { "name": "OpenGL", "icon": "opengl" },
+    { "name": "CMake", "icon": "cmake" },
+    { "name": "NixOS", "icon": "nixos" },
+    { "name": "Hyprland", "icon": "hyprland" },
+    { "name": "Go", "icon": "go" },
+    { "name": "Python", "icon": "python" },
+    { "name": "FFmpeg", "icon": "ffmpeg" },
+    { "name": "GStreamer", "icon": "gstreamer" },
+    { "name": "WebRTC", "icon": "webrtc" },
+    { "name": "MQTT", "icon": "mqtt" },
+    { "name": "Swift", "icon": "swift" },
+    { "name": "Lua", "icon": "lua" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Workers", "icon": "cloudflareworkers" }
+  ],
+  "projects": [
+    {
+      "name": "PulseCraft",
+      "url": "https://pulse-craft.dinhphucaz52.workers.dev",
+      "description": "Audio-reactive video studio with a C++23 engine and a Qt Quick editor.",
+      "language": "C++",
+      "tags": ["video", "audio", "qt"]
+    },
+    {
+      "name": "MediaMTX on-prem",
+      "url": "https://github.com/bluenviron/mediamtx",
+      "description": "Self-hosted camera streaming built on MediaMTX: RTSP in, WebRTC out.",
+      "language": "Go",
+      "tags": ["streaming", "webrtc"]
+    },
+    {
+      "name": "wux-pro",
+      "url": "https://github.com/dinhphucaz2005/wux-pro",
+      "description": "Windows and Hyprland style keys, spaces and snapping on macOS, in one app.",
+      "language": "Swift",
+      "tags": ["macos", "desktop"]
+    },
+    {
+      "name": "mpv",
+      "url": "https://github.com/dinhphucaz2005/mpv",
+      "description": "My fork of mpv, the command line media player.",
+      "language": "C",
+      "tags": ["fork", "video"]
+    }
+  ],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/dinhphucaz2005", "icon": "github" },
+    { "label": "PulseCraft", "url": "https://pulse-craft.dinhphucaz52.workers.dev", "icon": "globe" }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "sub": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "sub": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
