@@ -8,6 +8,7 @@
     "style": "lineart",
     "crop": { "x": 0.5, "y": 0.5, "size": 0.97 }
   },
+  "showActivity": false,
   "about": [
     { "message": "feat(studio): build PulseCraft, a music video studio", "date": "2026-12-25" },
     { "message": "learn(stream): MediaMTX on-prem, RTSP in and WebRTC out", "date": "2026-12-23" },

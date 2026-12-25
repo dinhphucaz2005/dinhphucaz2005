@@ -34,11 +34,14 @@ for (const name of ['header', 'about', 'stack']) {
   await draw(name, cards[name]);
   blocks.push(row(picture(name, '100%')));
 }
-await draw('stats', cards.stats);
-await draw('languages', cards.languages);
-blocks.push(row(picture('stats', '49%'), picture('languages', '49%')));
-await draw('streak', cards.streak);
-blocks.push(row(picture('streak', '100%')));
+// Stats, languages and streak only see public GitHub activity, so they can be switched off.
+if (config.showActivity !== false) {
+  await draw('stats', cards.stats);
+  await draw('languages', cards.languages);
+  blocks.push(row(picture('stats', '49%'), picture('languages', '49%')));
+  await draw('streak', cards.streak);
+  blocks.push(row(picture('streak', '100%')));
+}
 
 await draw('projects', cards.projectsHeading);
 blocks.push(row(picture('projects', '100%')));
