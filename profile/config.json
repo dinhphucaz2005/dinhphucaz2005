@@ -41,13 +41,6 @@
       "tags": ["streaming", "webrtc"]
     },
     {
-      "name": "wux-pro",
-      "url": "https://github.com/dinhphucaz2005/wux-pro",
-      "description": "Windows and Hyprland style keys, spaces and snapping on macOS, in one app.",
-      "language": "Swift",
-      "tags": ["macos", "desktop"]
-    },
-    {
       "name": "mpv",
       "url": "https://github.com/dinhphucaz2005/mpv",
       "description": "My fork of mpv, the command line media player.",

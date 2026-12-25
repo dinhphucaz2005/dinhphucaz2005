@@ -21,7 +21,6 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/dinhphucaz2005/wux-pro"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-wux-pro-dark.svg"><img src="profile/cards/project-wux-pro-light.svg" width="49%" alt="wux-pro: Windows and Hyprland style keys, spaces and snapping on macOS, in one app."></picture></a>
 <a href="https://github.com/dinhphucaz2005/mpv"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-mpv-dark.svg"><img src="profile/cards/project-mpv-light.svg" width="49%" alt="mpv: My fork of mpv, the command line media player."></picture></a>
 </p>
 

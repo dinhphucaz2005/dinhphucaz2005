@@ -86,8 +86,63 @@ export async function photoGrid(photo, theme) {
   );
 }
 
+const NAME_AT = 4.2; // seconds: the wave plays first, then the name lights up
+const WAVE_STEP = 0.2;
+
+/**
+ * A mirrored music waveform. Each column of squares is clipped by a bar whose height jumps
+ * between odd row counts, so only whole squares ever show. Invisible on the finished card.
+ */
+function soundWave(c, { gx, gy, COLS, ROWS, P }) {
+  const { tl } = c;
+  const rnd = random(42);
+  const frames = Math.round(NAME_AT / WAVE_STEP);
+  const beat = Array.from({ length: frames }, (_, f) => (f % 3 === 0 ? 1 : 0.55 + rnd() * 0.3));
+  let defs = '';
+  let body = '';
+  for (let x = 0; x < COLS; x++) {
+    const shape = 0.35 + 0.65 * Math.abs(Math.sin(x * 0.27) * Math.cos(x * 0.11 + 0.6));
+    const keys = beat.map((b, f) => {
+      const rows = Math.max(1, Math.min(ROWS, Math.round(ROWS * shape * b * (0.55 + rnd() * 0.75))));
+      const odd = rows % 2 ? rows : rows - 1;
+      return `${tl.pct(f * WAVE_STEP)}{transform:scaleY(${((odd * P) / (ROWS * P - 3)).toFixed(3)})}`;
+    });
+    tl.add(
+      `bar${x}`,
+      `@keyframes bar${x}{${keys.join('')}100%{transform:scaleY(.09)}}.bar${x}{animation:bar${x} ${tl.duration}s step-end infinite;transform-box:fill-box;transform-origin:center}`,
+    );
+    defs += `<clipPath id="wave${x}"><rect class="bar${x}" x="${gx + x * P}" y="${gy}" width="13" height="${ROWS * P - 3}"/></clipPath>`;
+    let column = '';
+    for (let y = 0; y < ROWS; y++) {
+      const far = Math.abs(y - (ROWS - 1) / 2);
+      column += rect(gx + x * P, gy + y * P, 13, 13, c.colors.squares[far < 2 ? 4 : far < 4 ? 3 : 2]);
+    }
+    body += `<g clip-path="url(#wave${x})">${column}</g>`;
+  }
+  tl.add(
+    'wave',
+    `@keyframes wave{0%,${tl.pct(NAME_AT - 0.3)}{opacity:1}${tl.pct(NAME_AT + 0.2)},${tl.pct(tl.duration - 0.3)}{opacity:0}100%{opacity:1}}.wave{animation:wave ${tl.duration}s linear infinite}`,
+  );
+  return `<defs>${defs}</defs><g class="wave" opacity="0">${body}</g>`;
+}
+
+/** Video player strip: a play mark and a timeline that fills once per loop. */
+function playerBar(c, { x, y, width }) {
+  const { tl, colors } = c;
+  const count = 46;
+  const pitch = (width - 30) / count;
+  let out = `<path d="M${x} ${y}l16 9-16 9z" fill="${colors.squares[3]}"/>`;
+  for (let i = 0; i < count; i++) {
+    const px = x + 30 + i * pitch;
+    const at = 0.2 + (i / count) * (tl.clearAt - 0.6);
+    out += rect(px, y + 4, pitch - 3, 10, colors.squares[0], '', 2);
+    out += tl.wrap('fade', at, rect(px, y + 4, pitch - 3, 10, colors.squares[3], '', 2));
+  }
+  return out;
+}
+
 export async function header({ config, colors, theme }) {
-  const c = canvas(FULL, 420, colors, 12);
+  const c = canvas(FULL, 420, colors, 14);
   const sq = colors.squares;
   const shades = [sq[1], mix(sq[1], sq[2], 0.5), sq[2], mix(sq[2], sq[3], 0.5), sq[3], mix(sq[3], sq[4], 0.5), sq[4]];
 
@@ -116,32 +171,21 @@ export async function header({ config, colors, theme }) {
     ),
   );
 
-  const rnd = random(42);
   for (let x = 0; x < COLS; x++) {
     for (let y = 0; y < ROWS; y++) {
       const [px, py] = [gx + x * P, gy + y * P];
       c.push(rect(px, py, 13, 13, sq[0]));
-      const level = Math.floor(rnd() * 5);
-      if (level) {
-        // Starting noise: invisible at rest, fades away before the name lights up.
-        const from = 0.05 + rnd() * 0.5;
-        const key = `noise${Math.round(from * 10)}`;
-        c.tl.add(
-          key,
-          `@keyframes ${key}{0%,${c.tl.pct(from)}{opacity:0}${c.tl.pct(from + 0.2)},${c.tl.pct(1.4 + from)}{opacity:1}${c.tl.pct(2.2 + from)},100%{opacity:0}}.${key}{animation:${key} ${c.tl.duration}s infinite}`,
-        );
-        c.push(rect(px, py, 13, 13, sq[level], `opacity="0" class="${key}"`));
-      }
       if (lit.has(`${x},${y}`)) {
-        c.push(c.tl.wrap('pop', 1.9 + (x - offset) * 0.045 + y * 0.012, rect(px, py, 13, 13, sq[3])));
+        c.push(c.tl.wrap('pop', NAME_AT + (x - offset) * 0.045 + y * 0.012, rect(px, py, 13, 13, sq[3])));
       }
     }
   }
+  c.push(soundWave(c, { gx, gy, COLS, ROWS, P }), playerBar(c, { x: gx, y: gy + ROWS * P + 14, width: COLS * P - 3 }));
 
   // Soft light sweeping across the finished name.
   c.tl.add(
     'sweep',
-    `@keyframes sweep{0%,${c.tl.pct(4.4)}{transform:translateX(0);opacity:1}${c.tl.pct(6.2)}{transform:translateX(${COLS * P + 160}px);opacity:1}${c.tl.pct(6.25)},100%{transform:translateX(0);opacity:0}}.sweep{animation:sweep ${c.tl.duration}s ease-in-out infinite}`,
+    `@keyframes sweep{0%,${c.tl.pct(6.6)}{transform:translateX(0);opacity:1}${c.tl.pct(8.4)}{transform:translateX(${COLS * P + 160}px);opacity:1}${c.tl.pct(8.45)},100%{transform:translateX(0);opacity:0}}.sweep{animation:sweep ${c.tl.duration}s ease-in-out infinite}`,
   );
   c.push(
     `<defs><linearGradient id="light"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
@@ -152,8 +196,8 @@ export async function header({ config, colors, theme }) {
   const mid = gx + (COLS * P - 3) / 2;
   const roleSize = Math.min(28, Math.floor((COLS * P) / (config.role.length * 0.6)));
   c.push(
-    c.tl.wrap('fade', 3.4, c.text(mid, 300, config.role, { size: roleSize, bold: true, anchor: 'middle' })),
-    c.tl.wrap('fade', 3.7, c.text(mid, 345, config.location, { size: 22, fill: colors.sub, anchor: 'middle' })),
+    c.tl.wrap('fade', 3.4, c.text(mid, 318, config.role, { size: roleSize, bold: true, anchor: 'middle' })),
+    c.tl.wrap('fade', 3.7, c.text(mid, 362, config.location, { size: 22, fill: colors.sub, anchor: 'middle' })),
   );
   return c.svg(`${config.name}, ${config.role}, ${config.location}`);
 }
