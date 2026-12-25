@@ -20,13 +20,10 @@
     { "name": "Qt / QML", "icon": "qt" },
     { "name": "OpenGL", "icon": "opengl" },
     { "name": "CMake", "icon": "cmake" },
-    { "name": "NixOS", "icon": "nixos" },
     { "name": "Hyprland", "icon": "hyprland" },
-    { "name": "Go", "icon": "go" },
     { "name": "FFmpeg", "icon": "ffmpeg" },
     { "name": "WebRTC", "icon": "webrtc" },
-    { "name": "Lua", "icon": "lua" },
-    { "name": "Docker", "icon": "docker" }
+    { "name": "Lua", "icon": "lua" }
   ],
   "projects": [
     {

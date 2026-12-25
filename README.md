@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: C++, Qt / QML, OpenGL, CMake, NixOS, Hyprland, Go, FFmpeg, WebRTC, Lua, Docker"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: C++, Qt / QML, OpenGL, CMake, Hyprland, FFmpeg, WebRTC, Lua"></picture>
 </p>
 
 <p align="center">
