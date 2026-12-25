@@ -12,12 +12,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 640 Commits, 38 PRs, 12 Issues, 9 Stars, 14 Repos (sample data)"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: C++ 52%, QML 18%, Go 12%, Swift 9%, Shell 5%, Other 4% (sample data)"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 25 Commits, 1 PRs, 0 Issues, 0 Stars, 5 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: Swift 86%, C++ 13%, Shell 1%, Makefile 0%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="1218 contributions, current streak 0 days, longest streak 11 days (sample data)"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="27 contributions, current streak 1 days, longest streak 1 days"></picture>
 </p>
 
 <p align="center">
